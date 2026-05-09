@@ -1,0 +1,88 @@
+extends Node
+class_name Interactor3D
+
+signal mouse_entered
+signal mouse_exited
+signal mouse_pressed(button: int, interactor: Interactor3D)
+signal mouse_released(button: int, interactor: Interactor3D)
+signal mouse_clicked(button: int, interactor: Interactor3D)
+
+@export var collision_object: CollisionObject3D
+@export var action: String
+@export var cursor: Input.CursorShape
+@export var extra_data: Variant
+@export var tags: PackedStringArray
+
+var is_hovered: bool = false
+var is_pressed: bool = false
+
+func _ready():
+	if not is_instance_valid(collision_object):
+		collision_object = _find_collision_object()
+	
+	if not collision_object:
+		push_error("Interactor3D 无法找到 CollisionObject3D")
+		return
+
+	collision_object.input_ray_pickable = true
+	collision_object.mouse_entered.connect(_on_mouse_entered)
+	collision_object.mouse_exited.connect(_on_mouse_exited)
+	collision_object.input_event.connect(_on_input_event)
+
+func _find_collision_object() -> CollisionObject3D:
+	for child in get_children():
+		if child is CollisionObject3D:
+			return child
+			
+	var parent = get_parent()
+	if parent is CollisionObject3D:
+		return parent
+
+	if parent:
+		for child in parent.get_children():
+			if child is CollisionObject3D and child != self:
+				return child
+
+	return null
+
+func _on_mouse_entered():
+	is_hovered = true
+	if cursor != Input.CURSOR_ARROW:
+		Input.set_default_cursor_shape(cursor)
+	mouse_entered.emit()
+
+func _on_mouse_exited():
+	if is_hovered:
+		is_hovered = false
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		if is_pressed:
+			_release(MOUSE_BUTTON_LEFT)
+		mouse_exited.emit()
+
+func _on_input_event(_camera: Camera3D, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int):
+	if event is InputEventMouseButton:
+		if event.pressed:
+			_press(event.button_index)
+		else:
+			_release(event.button_index)
+
+func _press(button: int):
+	is_pressed = true
+	mouse_pressed.emit(button, self)
+
+func _release(button: int):
+	if is_pressed:
+		is_pressed = false
+		mouse_released.emit(button, self)
+		if is_hovered:
+			mouse_clicked.emit(button, self)
+
+func _exit_tree():
+	if is_instance_valid(collision_object):
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		if collision_object.mouse_entered.is_connected(_on_mouse_entered):
+			collision_object.mouse_entered.disconnect(_on_mouse_entered)
+		if collision_object.mouse_exited.is_connected(_on_mouse_exited):
+			collision_object.mouse_exited.disconnect(_on_mouse_exited)
+		if collision_object.input_event.is_connected(_on_input_event):
+			collision_object.input_event.disconnect(_on_input_event)

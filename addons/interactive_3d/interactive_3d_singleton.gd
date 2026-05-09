@@ -1,0 +1,18 @@
+extends Node
+
+signal mouse_entered(interactor: Node)
+signal mouse_exited(interactor: Node)
+signal mouse_pressed(button: int, interactor: Node)
+signal mouse_left_pressed(interactor: Node)
+signal mouse_right_pressed(interactor: Node)
+signal mouse_middle_pressed(interactor: Node)
+signal mouse_released(button: int, interactor: Node)
+signal mouse_left_released(interactor: Node)
+signal mouse_right_released(interactor: Node)
+signal mouse_middle_released(interactor: Node)
+signal mouse_clicked(button: int, interactor: Node)
+signal mouse_left_clicked(interactor: Node)
+signal mouse_right_clicked(interactor: Node)
+signal mouse_middle_clicked(interactor: Node)
+signal mouse_wheel_up(interactor: Node)
+signal mouse_wheel_down(interactor: Node)

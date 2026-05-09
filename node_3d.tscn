@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bamxapk05bk7o"]
+
+[ext_resource type="Script" uid="uid://bcetph58tn7wx" path="res://addons/interactive_3d/nodes/interactor_3d.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://c2ramu8ybqxlg" path="res://node_3d.gd" id="1_noarx"]
+[ext_resource type="Script" uid="uid://cvuq01w8g7fpm" path="res://addons/interactive_3d/nodes/interactive_collision_shape_3d.gd" id="2_a0tk4"]
+[ext_resource type="Script" uid="uid://0cg6s0q7k6cb" path="res://addons/interactive_3d/nodes/interactive_collision_polygon_3d.gd" id="4_r3fl7"]
+[ext_resource type="Script" uid="uid://bu6h7rc4x5048" path="res://addons/interactive_3d/nodes/interactive_static_body_3d.gd" id="5_jka67"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_noarx"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a0tk4"]
+sky_material = SubResource("ProceduralSkyMaterial_noarx")
+
+[sub_resource type="Environment" id="Environment_r3fl7"]
+background_mode = 2
+sky = SubResource("Sky_a0tk4")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_noarx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3fl7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+transparency = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_jka67"]
+material = SubResource("StandardMaterial3D_noarx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5arm"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jka67"]
+
+[sub_resource type="TextMesh" id="TextMesh_i5arm"]
+text = "Text"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jka67"]
+size = Vector3(0.3579712, 0.18707275, 0.057724)
+
+[node name="Node3D" type="Node3D" unique_id=332828289]
+script = ExtResource("1_noarx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1540491347]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1719376890]
+environment = SubResource("Environment_r3fl7")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=162267167]
+transform = Transform3D(0.91625786, -0.12889749, 0.37928477, 0, 0.9468179, 0.32176998, -0.40058893, -0.29482427, 0.86752933, 0, 0, 0)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1133376410]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=979574821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7822375, -0.8746581, -7.035887)
+mesh = SubResource("CapsuleMesh_noarx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/MeshInstance3D2" unique_id=1213937976]
+
+[node name="InteractiveCollisionShape3D" type="CollisionShape3D" parent="Node3D/MeshInstance3D2/StaticBody3D" unique_id=2135341529]
+shape = SubResource("CapsuleShape3D_r3fl7")
+script = ExtResource("2_a0tk4")
+action = "capsule"
+cursor = 3
+metadata/_custom_type_script = "uid://cvuq01w8g7fpm"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=2074055529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3691425, -1.8628569, -4.877646)
+mesh = SubResource("PrismMesh_jka67")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/MeshInstance3D" unique_id=1300873180]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/MeshInstance3D/StaticBody3D" unique_id=5331609]
+shape = SubResource("BoxShape3D_i5arm")
+
+[node name="Interactor3D" type="Node" parent="Node3D/MeshInstance3D/StaticBody3D" unique_id=1432467264]
+script = ExtResource("1_a202f")
+action = "change pentahedron color"
+cursor = 2
+metadata/_custom_type_script = "uid://bcetph58tn7wx"
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=1432727773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4518435, -4.002021, -5.3691187)
+mesh = SubResource("CylinderMesh_jka67")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Node3D/MeshInstance3D3" unique_id=903313632]
+
+[node name="InteractiveCollisionPolygon3D" type="CollisionPolygon3D" parent="Node3D/MeshInstance3D3/StaticBody3D" unique_id=1055558378]
+polygon = PackedVector2Array(0.425, -1.055, 0.59, 1, -0.49, 0.995, -0.51, -0.995)
+script = ExtResource("4_r3fl7")
+action = "Cylinder (Polygon Collision)"
+cursor = 1
+metadata/_custom_type_script = "uid://0cg6s0q7k6cb"
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D" unique_id=1263624292]
+transform = Transform3D(1.5598004, 0, 0.7528243, 0, 2.1653285, 0, -0.92176545, 0, 1.2739202, -0.24038994, -2.0035484, -5.3691187)
+mesh = SubResource("TextMesh_i5arm")
+
+[node name="InteractiveStaticBody3D" type="StaticBody3D" parent="Node3D/MeshInstance3D4" unique_id=2009781978]
+script = ExtResource("5_jka67")
+action = "Text"
+cursor = 4
+metadata/_custom_type_script = "uid://bu6h7rc4x5048"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/MeshInstance3D4/InteractiveStaticBody3D" unique_id=1685926017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0008239746, -0.011383057, -0.004020691)
+shape = SubResource("BoxShape3D_jka67")
